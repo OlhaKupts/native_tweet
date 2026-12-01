@@ -1,0 +1,2 @@
+ALTER TABLE `messages`
+  MODIFY `message_id` INT NOT NULL AUTO_INCREMENT;

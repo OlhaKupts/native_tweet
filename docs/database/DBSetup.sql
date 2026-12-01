@@ -118,7 +118,7 @@ CREATE TABLE IF NOT EXISTS  `users` (
   `last_name` VARCHAR(45) NULL,
   `date_registered` VARCHAR(45) NULL,
   `userscol` DATETIME NULL,
-  `original_country_id` INT NULL,
+  `original_country_id` INT NOT NULL,
   `password` VARCHAR(300) NULL,
   PRIMARY KEY (`userid`),
   CONSTRAINT `fk_country_id`
@@ -134,10 +134,9 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS  `user_spoken_languages` (
   `id` INT NOT NULL AUTO_INCREMENT,
-  `userid` INT NULL,
-  `language_id` INT NULL,
+  `userid` INT NOT NULL,
+  `language_id` INT NOT NULL,
   `proficency_level` INT NULL,
-  `user_spoken_languagescol` VARCHAR(45) NULL,
   PRIMARY KEY (`id`),
   CONSTRAINT `fk_userid`
     FOREIGN KEY (`userid`)
@@ -179,7 +178,6 @@ CREATE TABLE IF NOT EXISTS  `group_members` (
   `joinedOn` DATETIME NULL,
   `approved` VARCHAR(45) NULL DEFAULT 0,
   `approvedOn` DATETIME NULL,
-  `group_memberscol` VARCHAR(45) NULL,
   `roleid` INT NULL,
   PRIMARY KEY (`gm_record_id`),
    CONSTRAINT `fk_gm_groupid`
@@ -241,10 +239,10 @@ ENGINE = InnoDB;
 -- Table `conversations`
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `conversations` (
-  `conversation_id` INT NOT NULL,
+  `conversation_id` INT NOT NULL AUTO_INCREMENT,
   `conversation_type` VARCHAR(10) NULL DEFAULT 'direct',
-  `createdByID` INT NULL,
-  `createdOn` DATETIME NULL,
+  `createdByID` INT NOT NULL,
+  `createdOn` DATETIME NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`conversation_id`))
 ENGINE = InnoDB;
 
@@ -253,11 +251,11 @@ ENGINE = InnoDB;
 -- Table `conversation_participants`
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `conversation_participants` (
-  `id` INT NOT NULL,
+  `id` INT NOT NULL AUTO_INCREMENT,
   `last_read_message_id` INT NULL,
   `conversation_id` INT NOT NULL,
   `userid` INT NOT NULL,
-  `joinedOn` DATETIME NULL,
+  `joinedOn` DATETIME NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   INDEX fk_conversation_participants_conversations1_idx (`conversation_id` ASC),
   INDEX fk_conversation_participants_users1_idx (`userid` ASC),
@@ -278,12 +276,12 @@ ENGINE = InnoDB;
 -- Table `messages`
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `messages` (
-  `message_id` INT NOT NULL,
+  `message_id` INT NOT NULL AUTO_INCREMENT,
   `conversation_id` INT NOT NULL,
   `sender_id` INT NOT NULL,
-  `message_text` LONGTEXT NULL,
-  `sentOn` DATETIME NULL,
-  `is_deleted` INT NULL,
+  `message_text` LONGTEXT NOT NULL,
+  `sentOn` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `is_deleted` INT NOT NULL DEFAULT 0,
   PRIMARY KEY (`message_id`),
   INDEX fk_messages_conversations1_idx (`conversation_id` ASC),
   INDEX fk_messages_users1_idx (`sender_id` ASC),
@@ -298,6 +296,37 @@ CREATE TABLE IF NOT EXISTS `messages` (
     ON DELETE NO ACTION
     ON UPDATE NO ACTION)
 ENGINE = InnoDB;
+
+
+-- -----------------------------------------------------
+-- Table `email_verifications`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `email_verifications` (
+  `id` INT NOT NULL AUTO_INCREMENT,
+  `userid` INT NOT NULL,
+  `token_hash` CHAR(64) NOT NULL UNIQUE,
+  `expires_at` DATETIME NOT NULL,
+  PRIMARY KEY (`id`),
+  CONSTRAINT fk_email_verifications_userid
+    FOREIGN KEY (`userid`) 
+    REFERENCES `users` (`userid`) ON DELETE CASCADE
+);
+
+
+CREATE TABLE IF NOT EXISTS `user_sessions` (
+  `userid` INT(11) NOT NULL,
+  `token_hash` CHAR(64) NOT NULL,
+  `created_at` DATETIME NOT NULL,
+  `expires_at` DATETIME NOT NULL,
+  `revoked_at` DATETIME DEFAULT NULL,
+  `session_id` INT(11) NOT NULL AUTO_INCREMENT,
+  PRIMARY KEY (`session_id`),
+  UNIQUE KEY `uq_token_hash` (`token_hash`),
+  CONSTRAINT `fk_sessions_userid`
+    FOREIGN KEY (`userid`) REFERENCES `users` (`userid`)
+    ON DELETE CASCADE
+    ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 -- ----------------------------------
 -- Add Data Section
 -- ----------------------------------

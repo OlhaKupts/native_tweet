@@ -1,6 +1,7 @@
 <?PHP
   //Adjust the Login link depending on login status
-  if(!isset($_SESSION["LoginStatus"]) || $_SESSION["LoginStatus"]!="YES"){
+  $isLoggedIn = isset($_SESSION["LoginStatus"]) && $_SESSION["LoginStatus"] === "YES";
+  if(!$isLoggedIn){
     $linkName = "login";
   }else{
     $linkName = "profile";
@@ -18,7 +19,10 @@
             <a href="<?PHP echo $url; ?>/index.php" class="w3-bar-item w3-button"><?php echo t('home'); ?></a>
             <a href="<?PHP echo $url; ?>/map.php" class="w3-bar-item w3-button"><?php echo t('world_map'); ?></a>
             <a href="<?PHP echo $url; ?>/about.php" class="w3-bar-item w3-button"><?php echo t('about'); ?></a>
-            <a href="<?PHP echo $url; ?>/search.php" class="w3-bar-item w3-button"><?php echo t('search'); ?></a>
+            <?php if ($isLoggedIn): ?>
+              <a href="<?PHP echo $url; ?>/search.php" class="w3-bar-item w3-button"><?php echo t('search'); ?></a>
+              <a href="<?PHP echo $url; ?>/chats.php" class="w3-bar-item w3-button"><?php echo t('Chats'); ?></a>
+            <?php endif; ?>
             <a href="<?PHP echo $url; ?>/login.php?page=<?PHP echo $linkName; ?>" class="w3-bar-item w3-button"><?PHP echo t($linkName); ?></a>
 
             <form method="get" 
