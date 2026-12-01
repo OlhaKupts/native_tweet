@@ -8,6 +8,7 @@ return [
     "world_map" => "Карта світу",
     "about" => "Про нас",
     "search" => "Пошук",
+    "chats" => "Чати",
     "login" => "Увійти",
     "profile" => "Профіль",
     "register" => "Реєстрація",

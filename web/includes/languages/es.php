@@ -8,6 +8,7 @@ return [
     "world_map" => "Mapa mundial",
     "about" => "Acerca de",
     "search" => "Buscar",
+    "chats" => "Chats",
     "login" => "Iniciar sesión",
     "profile" => "Perfil",
     "register" => "Registrarse",

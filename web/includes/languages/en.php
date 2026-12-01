@@ -7,6 +7,7 @@ return [
     "world_map" => "World Map",
     "about" => "About",
     "search" => "Search",
+    "chats" => "Chats",
     "login" => "Login",
     "profile" => "Profile",
     "register" => "Register",

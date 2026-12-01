@@ -21,7 +21,7 @@
             <a href="<?PHP echo $url; ?>/about.php" class="w3-bar-item w3-button"><?php echo t('about'); ?></a>
             <?php if ($isLoggedIn): ?>
               <a href="<?PHP echo $url; ?>/search.php" class="w3-bar-item w3-button"><?php echo t('search'); ?></a>
-              <a href="<?PHP echo $url; ?>/chats.php" class="w3-bar-item w3-button"><?php echo t('Chats'); ?></a>
+              <a href="<?PHP echo $url; ?>/chats.php" class="w3-bar-item w3-button"><?php echo t('chats'); ?></a>
             <?php endif; ?>
             <a href="<?PHP echo $url; ?>/login.php?page=<?PHP echo $linkName; ?>" class="w3-bar-item w3-button"><?PHP echo t($linkName); ?></a>
 
