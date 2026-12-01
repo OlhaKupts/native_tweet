@@ -97,7 +97,7 @@ include "includes/navbar.php";
 
     <form id="chat-form">
         <input type="text" id="message" placeholder="Type a message..." required>
-        <button type="submit">Send</button>
+        <button type="submit"><?php echo htmlspecialchars($lang['send'], ENT_QUOTES, 'UTF-8'); ?></button>
     </form>
     <p id="send-error" role="alert"></p>
 

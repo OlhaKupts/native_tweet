@@ -71,5 +71,9 @@ return [
     "currency_code" => "Код валюти",
     "languages" => "Мови",
     "population" => "Населення",
+
+    "your_chats" => "Ваші чати",
+    "no_chats" => "У вас поки немає чатів.",
+    "send" => "Відправити",
 ];
 ?>

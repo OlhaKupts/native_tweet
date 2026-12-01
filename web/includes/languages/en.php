@@ -70,5 +70,9 @@ return [
     "currency_code" => "Currency Code",
     "languages" => "Languages",
     "population" => "Population",
+
+    "your_chats" => "Your Chats",
+    "no_chats" => "You have no chats yet.",
+    "send" => "Send",
 ];
 ?>

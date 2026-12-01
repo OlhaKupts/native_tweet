@@ -16,9 +16,9 @@ $chatsResponse = getJSONFromURL($chatsDataURL);
 $chats = $chatsResponse["data"];
 
 if (empty($chats)) {
-    echo "<h1>You have no chats yet.</h1>";
+    echo "<h1>" . htmlspecialchars($lang['no_chats'], ENT_QUOTES, 'UTF-8') . "</h1>";
 } else {
-    echo "<h1>Your Chats</h1>";
+    echo "<h1>" . htmlspecialchars($lang['your_chats'], ENT_QUOTES, 'UTF-8') . "</h1>";
 }
 
 foreach ($chats as $chat) {

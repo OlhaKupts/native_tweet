@@ -71,5 +71,9 @@ return [
     "currency_code" => "Código de moneda",
     "languages" => "Idiomas",
     "population" => "Población",
+
+    "your_chats" => "Tus chats",
+    "no_chats" => "Aún no tienes chats.",
+    "send" => "Enviar",
 ];
 ?>

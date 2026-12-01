@@ -82,7 +82,7 @@ if($page=="login" || $page=="forgot-password"){
             echo "<span class='profile-language-label'>{$languageName} - {$proficiencyDescription}</span>";
 
             echo "
-                    <form class='profile-language-remove' action='processes/removeLanguage.php' method='POST'>
+                    <form class='profile-language-remove' action='processes/removelanguage.php' method='POST'>
                     <input type='hidden' name='language_id' value='{$languageId}'>
                     <button type='submit'
                             onclick='return confirm(\"Are you sure you want to delete this language?\");'>
