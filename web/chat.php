@@ -1,9 +1,45 @@
 <?php
-    $conversationId = isset($_GET['conversation_id']) ? $_GET['conversation_id'] : null;
+require_once __DIR__ . "/../includes/config.php";
+require_once __DIR__ . "/includes/language_switch.php";
 
-    include "includes/functions.php";
-    include "includes/header.php";
-    include "includes/navbar.php";
+if (!isset($_SESSION['user'])) {
+    header("Location: login.php?page=login");
+    exit;
+}
+
+$conversationId = isset($_GET['conversation_id'])
+    ? filter_var($_GET['conversation_id'], FILTER_VALIDATE_INT)
+    : null;
+$recipientId = isset($_GET['recipient_id'])
+    ? filter_var($_GET['recipient_id'], FILTER_VALIDATE_INT)
+    : null;
+
+if (
+    $conversationId === false || ($conversationId !== null && $conversationId < 1) ||
+    $recipientId === false || ($recipientId !== null && $recipientId < 1) ||
+    ($conversationId !== null && $recipientId !== null) ||
+    ($recipientId !== null && $recipientId === (int)($_SESSION['user']['userid'] ?? 0))
+) {
+    http_response_code(400);
+    exit('Invalid chat target.');
+}
+
+if ($recipientId !== null) {
+    require_once __DIR__ . "/includes/chat_helpers.php";
+    $existingConversationId = findDirectConversationId(
+        (int)$_SESSION['user']['userid'],
+        $recipientId
+    );
+
+    if ($existingConversationId !== null) {
+        header('Location: chat.php?conversation_id=' . $existingConversationId);
+        exit;
+    }
+}
+
+include "includes/functions.php";
+include "includes/header.php";
+include "includes/navbar.php";
 ?>
 
 <!DOCTYPE html>
@@ -12,11 +48,42 @@
     <meta charset="UTF-8">
     <style>
         #chat-box {
-            height: 350px; border: 1px solid #ccc; padding: 10px; 
-            overflow-y: scroll; margin-bottom: 10px; background: #f9f9f9; 
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            height: 350px;
+            border: 1px solid #ccc;
+            padding: 10px;
+            overflow-y: scroll;
+            margin-bottom: 10px;
+            background: #f9f9f9;
         }
-        .msg { margin-bottom: 8px; }
-        .time { font-size: 0.75em; color: #777; margin-left: 6px; }
+        .msg {
+            display: flex;
+            flex-direction: column;
+            max-width: 80%;
+            overflow-wrap: anywhere;
+            padding: 8px 12px;
+            border-radius: 12px;
+        }
+        .msg-own {
+            align-self: flex-end;
+            background: #004B98;
+            color: #fff;
+        }
+        .msg-other {
+            align-self: flex-start;
+            background: #fff;
+            color: #0A2240;
+            border: 1px solid #C8C8C8;
+        }
+        .time {
+            align-self: flex-end;
+            margin-top: 4px;
+            font-size: 0.75em;
+            color: #777;
+        }
+        .msg-own .time { color: #dcecff; }
         form { display: flex; gap: 5px; }
         input[type="text"] { padding: 8px; border: 1px solid #ccc; }
         #message { flex: 1; }
@@ -47,15 +114,22 @@
         }
 
         // Load messages from fetch.php
-        const conversationId = <?php echo json_encode(
+        let conversationId = <?php echo json_encode(
             $conversationId,
             JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT
         ); ?>;
+        const recipientId = <?php echo json_encode(
+            $recipientId,
+            JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT
+        ); ?>;
+        const currentUserId = <?php echo json_encode((int)$_SESSION['user']['userid']); ?>;
 
         async function loadMessages() {
             try {
                 if (!conversationId) {
-                    chatBox.textContent = 'No conversation selected.';
+                    chatBox.textContent = recipientId
+                        ? 'Send a message to start this conversation.'
+                        : 'No conversation selected.';
                     return;
                 }
 
@@ -72,10 +146,14 @@
                     chatBox.scrollHeight - chatBox.clientHeight <= chatBox.scrollTop + 20;
 
                 chatBox.innerHTML = payload.data.length
-                    ? payload.data.map(message =>
-                        `<div class="msg">${escapeHTML(String(message.message_text ?? ''))}` +
-                        `<span class="time">${escapeHTML(String(message.sentOn ?? ''))}</span></div>`
-                    ).join('')
+                    ? payload.data.map(message => {
+                        const messageClass = Number(message.sender_id) === currentUserId
+                            ? 'msg-own'
+                            : 'msg-other';
+                        return `<div class="msg ${messageClass}">` +
+                            `${escapeHTML(String(message.message_text ?? ''))}` +
+                            `<span class="time">${escapeHTML(String(message.sentOn ?? ''))}</span></div>`;
+                    }).join('')
                     : 'No messages in this conversation yet.';
 
                 if (isScrolledToBottom) {
@@ -103,19 +181,34 @@
             sendError.textContent = '';
 
             try {
+                const requestData = { message };
+                if (conversationId) {
+                    requestData.conversation_id = conversationId;
+                } else {
+                    requestData.recipient_id = recipientId;
+                }
+
                 const response = await fetch('processes/send.php', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        conversation_id: conversationId,
-                        message
-                    })
+                    body: JSON.stringify(requestData)
                 });
                 const payload = await response.json();
 
                 if (!response.ok || payload.success !== true) {
                     throw new Error(payload.message || `Unable to send message (${response.status})`);
                 }
+
+                const savedConversationId = Number(payload.data && payload.data.conversation_id);
+                if (!Number.isSafeInteger(savedConversationId) || savedConversationId < 1) {
+                    throw new Error('The server did not return a valid conversation ID.');
+                }
+
+                conversationId = savedConversationId;
+                const chatUrl = new URL(window.location.href);
+                chatUrl.searchParams.delete('recipient_id');
+                chatUrl.searchParams.set('conversation_id', String(conversationId));
+                window.history.replaceState({}, '', chatUrl);
 
                 messageInput.value = '';
                 await loadMessages();

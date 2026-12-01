@@ -5,6 +5,7 @@ $page = strtolower($_GET["page"] ?? "login");
 if ($page !== "login" && $page !== "register" && $page !== "forgot-password") {
     require_once __DIR__ . "/processes/authenticate.php";
 }
+$loadFormStyles = in_array($page, ["login", "register", "forgot-password"], true);
 
 include "includes/functions.php";
 include "includes/header.php";
@@ -17,7 +18,9 @@ function e($value) {
 $error = $_SESSION["error"]??"";
 unset($_SESSION["error"]);
 
-
+if ($loadFormStyles) {
+    echo '<main class="form-page">';
+}
 
 echo "<div class='gerror'>" . e($error) . "</div>";
 
@@ -34,22 +37,18 @@ if($page=="login" || $page=="forgot-password"){
     $USER_LANGUAGES_RESPONSE = getJSONFromURL($USER_LANGUAGES);
     $spoken_languages = $USER_LANGUAGES_RESPONSE["data"];
     $language = $spoken_languages[0]['LANGUAGE_NAME'] ?? null;
-    //Main column data
-    echo "<div style='float:left'>";
+    echo "<main class='profile-page'>";
+    echo "<section class='profile-details'>";
     echo "<h1>" . t('user_profile') . "</h1>";
     echo "<b>" . t('name') . ":</b> " . e($profile_data["first_name"]) . " " . e($profile_data["last_name"]) . "<BR>";
     echo "<b>" . t('country_origin') . ":</b> " . e($profile_data["original_country_name"]) . "<BR>";
     echo "<b>" . t('email') . ":</b> <a href='mailto:" . e($profile_data["email"]) . "'>" . e($profile_data["email"]) . "</a><BR>";
     echo "<b>" . t('role') . ":</b> " . e($profile_data["role"]) . "<BR>";
     echo "<b>" . t('member_since') . ":</b> " . e($profile_data["date_registered"]) . "<BR>";
-    echo "</div>";
-
-    echo "<form action='processes/logout.php' method='POST' style='display:inline'>
-        <button type='submit'>" . t('logout') . "</button>
-      </form>";
+    echo "</section>";
 
     //Side Column Data
-    echo "<div style='float:right;margin-right:50px;'>";
+    echo "<section class='profile-languages'>";
     //Languages
     echo "<h2>" . t('spoken_languages') . "</h2>";
         if (empty($spoken_languages)) {
@@ -79,11 +78,11 @@ if($page=="login" || $page=="forgot-password"){
             $languageName = e($spokenLanguage['LANGUAGE_NAME']);
             $languageId = (int)$spokenLanguage['LANGUAGE_ID'];
 
-            echo "<div style='margin-bottom:10px;'>";
-            echo e($spokenLanguage['LANGUAGE_NAME'])." - ".$proficiencyDescription . " ";
+            echo "<div class='profile-language-item'>";
+            echo "<span class='profile-language-label'>{$languageName} - {$proficiencyDescription}</span>";
 
             echo "
-                    <form action='processes/removeLanguage.php' method='POST' style='display:inline'>
+                    <form class='profile-language-remove' action='processes/removeLanguage.php' method='POST'>
                     <input type='hidden' name='language_id' value='{$languageId}'>
                     <button type='submit'
                             onclick='return confirm(\"Are you sure you want to delete this language?\");'>
@@ -98,40 +97,48 @@ if($page=="login" || $page=="forgot-password"){
         
     # form to add a new language to the user's profile
     echo "
-    <form action='processes/addlanguage.php' method='POST'>
-        <button type='button' id='toggleSelectBtn' aria-expanded='false' aria-controls='countryWrapper'>+</button>
+    <form class='profile-add-language' action='processes/addlanguage.php' method='POST'>
+        <div class='profile-add-language-row'>
+            <button type='button' id='toggleSelectBtn' aria-expanded='false' aria-controls='countryWrapper'>+</button>
 
-        <div id='countryWrapper' class='form-group' hidden>
-            <select name='language_id'>
-            <option value='' disabled selected>Choose Language</option>";
-                // Language API
-                $languageDataURL = $mainURL."/api/languages";
-                $languageResponse = getJSONFromURL($languageDataURL);
-                $languages = $languageResponse["data"];
+            <div id='countryWrapper' class='form-group' hidden>
+                <select name='language_id'>
+                <option value='' disabled selected>Choose Language</option>";
+                    // Language API
+                    $languageDataURL = $mainURL."/api/languages";
+                    $languageResponse = getJSONFromURL($languageDataURL);
+                    $languages = $languageResponse["data"];
 
-                foreach($languages as $language){
-                    echo "<option value='".$language["LANGUAGE_ID"]."'>";
-                    echo $language["LANGUAGE_NAME"];
-                    echo "</option>";
-                }
-        echo "
-        </select>
-        <select name='proficiency_level'>
-            <option value='' disabled selected>Choose Proficiency Level</option>
-            <option value='1'>1 - Beginner</option>
-            <option value='2'>2 - Elementary</option>
-            <option value='3'>3 - Intermediate</option>
-            <option value='4'>4 - Upper Intermediate</option>
-            <option value='5'>5 - Advanced/Native</option>
-        </select>
-        <br>
+                    foreach($languages as $language){
+                        echo "<option value='".$language["LANGUAGE_ID"]."'>";
+                        echo $language["LANGUAGE_NAME"];
+                        echo "</option>";
+                    }
+            echo "
+                </select>
+                <select name='proficiency_level'>
+                    <option value='' disabled selected>Choose Proficiency Level</option>
+                    <option value='1'>1 - Beginner</option>
+                    <option value='2'>2 - Elementary</option>
+                    <option value='3'>3 - Intermediate</option>
+                    <option value='4'>4 - Upper Intermediate</option>
+                    <option value='5'>5 - Advanced/Native</option>
+                </select>
+                <button type='submit'>Submit</button>
+            </div>
         </div>
-
-        <button type='submit'>Submit</button>
     </form>";
     echo "<BR><BR><BR>";
     
-    echo "</div>";
+    echo "</section>";
+    echo "<form class='profile-logout' action='processes/logout.php' method='POST'>
+        <button type='submit'>" . t('logout') . "</button>
+      </form>";
+    echo "</main>";
+}
+
+if ($loadFormStyles) {
+    echo '</main>';
 }
 
 // //USER PROFILE PAGE

@@ -8,6 +8,7 @@ return [
     "about" => "About",
     "search" => "Search",
     "chats" => "Chats",
+    "send_message" => "Send Message",
     "login" => "Login",
     "profile" => "Profile",
     "register" => "Register",

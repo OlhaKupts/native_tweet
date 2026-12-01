@@ -12,7 +12,7 @@
   ?>
        
     <div class="w3-top">
-        <div class="w3-bar w3-white w3-padding w3-card" style="letter-spacing:4px;">
+        <div class="w3-bar w3-white w3-padding w3-card">
           <a href="<?PHP echo $url; ?>/index.php" class="w3-bar-item w3-button"><img src='<?PHP echo $url; ?>/images/NTlogo.png' height='50px' alt='Native Tweet'></a>
           <!-- Right-sided navbar links. Hide them on small screens -->
           <div class="w3-right">
@@ -37,8 +37,7 @@
 
                   <select name = "lang" 
                           aria-label="Select Language"
-                          onchange="this.form.submit()"
-                          style = "padding: 8px; margin-top:10px;">
+                          onchange="this.form.submit()">
 
                     <option value="en" <?php echo $current_lang === 'en' ? 'selected' : ''; ?>>English</option>
                     <option value="ru" <?php echo $current_lang === 'ru' ? 'selected' : ''; ?>>Русский</option>

@@ -9,6 +9,7 @@ return [
     "about" => "Acerca de",
     "search" => "Buscar",
     "chats" => "Chats",
+    "send_message" => "Enviar mensaje",
     "login" => "Iniciar sesión",
     "profile" => "Perfil",
     "register" => "Registrarse",

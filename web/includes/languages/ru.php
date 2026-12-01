@@ -8,6 +8,7 @@ return [
     "about" => "О нас",
     "search" => "Поиск",
     "chats" => "Чаты",
+    "send_message" => "Отправить сообщение",
     "login" => "Войти",
     "profile" => "Профиль",
     "register" => "Регистрация",
