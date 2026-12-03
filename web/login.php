@@ -84,7 +84,7 @@ if($page=="login" || $page=="forgot-password"){
             echo "
                     <form class='profile-language-remove' action='processes/removelanguage.php' method='POST'>
                     <input type='hidden' name='language_id' value='{$languageId}'>
-                    <button type='submit'
+                    <button type='submit' value='".t('delete')."'
                             onclick='return confirm(\"Are you sure you want to delete this language?\");'>
                         Remove
                     </button>
@@ -103,7 +103,7 @@ if($page=="login" || $page=="forgot-password"){
 
             <div id='countryWrapper' class='form-group' hidden>
                 <select name='language_id'>
-                <option value='' disabled selected>Choose Language</option>";
+                <option value='' disabled selected>".t('select_language')."</option>";
                     // Language API
                     $languageDataURL = $mainURL."/api/languages";
                     $languageResponse = getJSONFromURL($languageDataURL);
@@ -124,7 +124,7 @@ if($page=="login" || $page=="forgot-password"){
                     <option value='4'>4 - Upper Intermediate</option>
                     <option value='5'>5 - Advanced/Native</option>
                 </select>
-                <button type='submit'>Submit</button>
+                <button type='submit'>" . t('submit') . "</button>
             </div>
         </div>
     </form>";

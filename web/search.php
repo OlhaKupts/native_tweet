@@ -212,7 +212,7 @@ include "includes/navbar.php";
                 </h3>
 
                 <p>
-                    <b>Country of Origin:</b>
+                    <b><?php echo t('country_origin'); ?>:</b>
 
                     <?php
                     echo htmlspecialchars(
@@ -224,7 +224,7 @@ include "includes/navbar.php";
                 </p>
 
                 <p>
-                    <b>Spoken Languages:</b>
+                    <b><?php echo t('spoken_languages'); ?>:</b>
 
                     <?php
                     if (count($selectedLanguages) > 0) {

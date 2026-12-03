@@ -1,6 +1,6 @@
 <?php
 return [
-"welcome_message" => "Welcome to our website!",
+    "welcome_message" => "Welcome to our website!",
     "description" => "This project is still in progress, but soon you will be able to see some cool features here. Stay tuned for updates!",
 
     "home" => "Home",
@@ -9,6 +9,7 @@ return [
     "search" => "Search",
     "chats" => "Chats",
     "send_message" => "Send Message",
+    "type_message" => "Type a message...",
     "login" => "Login",
     "profile" => "Profile",
     "register" => "Register",
@@ -25,16 +26,21 @@ return [
     "the_team" => "The Team",
 
     "email" => "Email",
+    "etown_email" => "Etown Email",
     "password" => "Password",
     "confirm_password" => "Confirm Password",
     "forgot_password" => "Forgot Password?",
     "reset_password" => "Reset Password",
     "first_name" => "First Name",
     "last_name" => "Last Name",
+    "native_language" => "Native Language",
     "create_account" => "Create Account",
     "new_password" => "New Password",
     "retype_password" => "Retype New Password",
     "submit" => "Submit",
+    "delete" => "Delete",
+    "back_to_login" => "Back to Login",
+    "register_intro" => "Meet new people. Share your culture. Different backgrounds, one world.",
 
     "user_profile" => "User Profile",
     "name" => "Name",
@@ -51,6 +57,7 @@ return [
     "fluent" => "Fluent",
     "intermediate" => "Intermediate",
     "beginner" => "Beginner",
+    "select_proficiency" => "Select Proficiency Level",
 
     "search_title" => "Search for your NATIVE friend",
     "search_description" => "Search for students by name, language, region, or country.",
