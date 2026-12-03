@@ -66,6 +66,7 @@ return [
     "search_users" => "Поиск пользователей",
     "search_results" => "Результаты поиска",
     "filters" => "Фильтры",
+    "clear_filters" => "Очистить фильтры",
     "select_language" => "Выберите язык",
     "select_region" => "Выберите регион",
     "select_country" => "Выберите страну",

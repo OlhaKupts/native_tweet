@@ -324,7 +324,7 @@ include "includes/navbar.php";
         <button type="button" id="clear-filters" 
                 class="w3-button w3-light-grey w3-border"
                 onclick="window.location.href='search.php'">
-            Clear
+            <?php echo t('clear_filters'); ?>
         </button>
 
     </aside>

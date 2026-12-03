@@ -67,6 +67,7 @@ return [
     "search_users" => "Пошук користувачів",
     "search_results" => "Результати пошуку",
     "filters" => "Фільтри",
+    "clear_filters" => "Очистити фільтри",
     "select_language" => "Виберіть мову",
     "select_region" => "Виберіть регіон",
     "select_country" => "Виберіть країну",

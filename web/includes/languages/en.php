@@ -66,6 +66,7 @@ return [
     "search_users" => "Search Users",
     "search_results" => "Search Results",
     "filters" => "Filters",
+    "clear_filters" => "Clear Filters",
     "select_language" => "Select a Language",
     "select_region" => "Select a Region",
     "select_country" => "Select a Country",

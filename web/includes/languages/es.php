@@ -67,6 +67,7 @@ return [
     "search_users" => "Buscar usuarios",
     "search_results" => "Resultados de búsqueda",
     "filters" => "Filtros",
+    "clear_filters" => "Borrar filtros",
     "select_language" => "Selecciona un idioma",
     "select_region" => "Selecciona una región",
     "select_country" => "Selecciona un país",
