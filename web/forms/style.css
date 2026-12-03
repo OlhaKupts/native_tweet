@@ -1,0 +1,557 @@
+/* =========================================
+   1. Color Palette & Variables
+   ========================================= */
+:root {
+  --primary-blue: #004B98;   /* PMS 2945 - Top Banner, Section Headers, Primary CTA */
+  --dark-navy: #0A2240;      /* PMS 289 - High-Contrast Body & Label Text */
+  --sky-blue: #3DB5E6;       /* PMS 298 - Active Nav Accent & Focus Rings */
+  --accent-red: #E1261C;     /* PMS 485 - Required Field Stars & Validation Errors */
+  --cool-gray: #C8C8C8;      /* PMS Cool Gray 3 - Portal Panel & Input Borders */
+  --surface-gray: #F3F5F8;   /* Soft Portal Background Tint */
+  --white: #FFFFFF;
+}
+
+/* =========================================
+   2. Global Reset & High-Legibility Typography
+   ========================================= */
+.form-page,
+.form-page * {
+  box-sizing: border-box;
+}
+
+.form-page {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--surface-gray);
+  color: var(--dark-navy);
+  width: 100%;
+  max-width: 960px;
+  min-height: 60vh;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================
+   3. Portal Top Header & Navigation Bar
+   ========================================= */
+.w3-top .w3-bar {
+  background-color: var(--primary-blue) !important;
+  color: var(--white) !important;
+  padding: 0.85rem 2.5rem !important;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 4px solid var(--sky-blue);
+  overflow: visible;
+}
+
+.w3-top .w3-bar::before,
+.w3-top .w3-bar::after {
+  display: none;
+}
+
+.w3-top .w3-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  float: none !important;
+}
+
+.w3-top .w3-bar .w3-bar-item {
+  float: none;
+  color: var(--white) !important;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.w3-top .w3-bar .w3-bar-item:hover {
+  background-color: rgba(255, 255, 255, 0.15) !important;
+  color: var(--white) !important;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.w3-top img {
+  height: 44px;
+  width: auto;
+  background-color: var(--white); /* Keeps dark bird logo crisp against blue */
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.w3-top select {
+  width: auto;
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--cool-gray);
+  border-radius: 4px;
+  color: var(--dark-navy);
+  background-color: var(--white);
+}
+
+/* =========================================
+   4. Main Content Area & Subheader Banner
+   ========================================= */
+/* Crisp, legible tagline bar matching portal subheaders */
+.form-page .tagline,
+.form-page > p,
+.form-page .register-page > p {
+  color: var(--dark-navy);
+  background-color: var(--white);
+  border-left: 5px solid var(--primary-blue);
+  border-top: 1px solid var(--cool-gray);
+  border-right: 1px solid var(--cool-gray);
+  border-bottom: 1px solid var(--cool-gray);
+  padding: 0.9rem 1.25rem;
+  border-radius: 4px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 1.75rem;
+}
+
+/* =========================================
+   5. Structured Portal Registration Panel
+   ========================================= */
+.form-page form {
+  background-color: var(--white);
+  width: 100%;
+  max-width: 560px;
+  padding: 2rem 2.25rem;
+  border: 1px solid var(--cool-gray);
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(10, 34, 64, 0.08);
+}
+
+/* Section Heading inside Form (like "Success Network" in Jayweb) */
+.form-page form h1,
+.form-page form h2,
+.form-page > h1,
+.form-page > h2,
+.form-page .register-page > h1 {
+  color: var(--primary-blue);
+  font-size: 1.4rem;
+  font-weight: 700;
+  padding-bottom: 0.65rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid var(--primary-blue);
+}
+
+/* High-Contrast Labels */
+.form-page label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--dark-navy);
+  margin-bottom: 0.4rem;
+}
+
+/* Inputs & Selects */
+.form-page input[type="text"],
+.form-page input[type="email"],
+.form-page input[type="password"],
+.form-page select {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  margin-bottom: 1.25rem;
+  border: 1.5px solid var(--cool-gray);
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--dark-navy);
+  background-color: var(--white);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-page input::placeholder {
+  color: #5A6778;
+}
+
+.form-page input:focus,
+.form-page select:focus {
+  outline: none;
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 0 3px rgba(61, 181, 230, 0.3);
+}
+
+/* Error State using PMS 485 Red */
+.form-page input[type="email"]:invalid:not(:placeholder-shown) {
+  border-color: var(--accent-red);
+}
+
+/* =========================================
+   6. Register Button
+   ========================================= */
+.form-page button,
+.form-page input[type="submit"] {
+  background-color: var(--primary-blue);
+  color: var(--white);
+  border: 1px solid var(--dark-navy);
+  border-radius: 4px;
+  padding: 0.75rem 1.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  transition: background-color 0.2s ease;
+}
+
+.form-page button:hover,
+.form-page input[type="submit"]:hover {
+  background-color: var(--dark-navy);
+}
+
+/* =========================================
+   7. Portal Footer
+   ========================================= */
+.w3-bottom .w3-bar {
+  background-color: var(--white);
+  color: var(--dark-navy) !important;
+  border-top: 2px solid var(--cool-gray);
+  padding: 1rem 2.5rem !important;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* =========================================
+   8. Mobile Responsiveness
+   ========================================= */
+@media (max-width: 650px) {
+  .w3-top .w3-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem !important;
+    gap: 0.75rem;
+  }
+
+  .w3-top .w3-right {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .form-page form {
+    padding: 1.5rem;
+  }
+
+  .w3-bottom .w3-bar {
+    padding: 1rem !important;
+  }
+}
+
+.form-page .register-page {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.form-page .register-page > h1 {
+  margin-bottom: 1rem;
+}
+
+.form-page .gerror {
+  color: var(--accent-red);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.form-page a {
+  color: var(--primary-blue);
+}
+
+/* Shared page styling */
+body {
+  min-height: 100vh;
+  background-color: var(--surface-gray);
+  color: var(--dark-navy);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--primary-blue);
+  line-height: 1.25;
+}
+
+a {
+  color: var(--primary-blue);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--dark-navy);
+}
+
+body > h1,
+body > h2,
+body > h3,
+body > p {
+  max-width: 1100px;
+  margin: 1.5rem auto;
+  padding-right: 1.5rem;
+  padding-left: 1.5rem;
+}
+
+body > main:not(.form-page):not(.profile-page) {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 1.5rem 2rem;
+}
+
+.profile-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 0.8fr);
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: var(--white);
+  border: 1px solid var(--cool-gray);
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(10, 34, 64, 0.08);
+}
+
+.profile-details,
+.profile-languages {
+  min-width: 0;
+}
+
+.profile-page h1,
+.profile-page h2 {
+  margin-top: 0;
+}
+
+.profile-logout {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin: 0;
+}
+
+.profile-language-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--cool-gray);
+}
+
+.profile-language-remove {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.profile-add-language {
+  margin: 1rem 0 0;
+}
+
+.profile-add-language-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+}
+
+.profile-add-language-row > button[type="button"] {
+  flex: 0 0 auto;
+}
+
+.profile-add-language #countryWrapper {
+  margin: 0;
+}
+
+.profile-add-language #countryWrapper:not([hidden]) {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.profile-add-language select {
+  box-sizing: border-box;
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0.35rem 0.45rem;
+  border: 1px solid var(--cool-gray);
+  border-radius: 4px;
+  color: var(--dark-navy);
+  background-color: var(--white);
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.profile-add-language button[type="submit"] {
+  flex: 0 0 auto;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+body > .w3-padding {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 1.5rem !important;
+  background-color: var(--white);
+  border: 1px solid var(--cool-gray);
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(10, 34, 64, 0.08);
+}
+
+#about-project,
+#team-names,
+.chat,
+.public-profile,
+.search-container .sidebar {
+  background-color: var(--white);
+  border: 1px solid var(--cool-gray);
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(10, 34, 64, 0.08);
+}
+
+.public-profile .profile-message-link {
+  display: inline-block;
+  margin-top: 0.5rem;
+  text-decoration: none;
+}
+
+#about-project,
+#team-names,
+.chat {
+  max-width: 1000px;
+  margin: 1.5rem auto;
+  padding: 1.25rem 1.5rem;
+}
+
+#about-project li,
+#team-names li {
+  margin-bottom: 0.5rem;
+}
+
+.w3-card:not(.w3-bar) {
+  overflow: hidden;
+  border: 1px solid var(--cool-gray);
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(10, 34, 64, 0.08);
+}
+
+.w3-panel.w3-blue {
+  background-color: var(--primary-blue) !important;
+  color: var(--white) !important;
+}
+
+.w3-panel.w3-blue h1,
+.w3-panel.w3-blue h2,
+.w3-panel.w3-blue h3 {
+  color: var(--white);
+}
+
+.buttons {
+  max-width: 1100px;
+  margin: 1.5rem auto 0;
+  padding: 0 1.5rem;
+}
+
+.buttons button,
+.button,
+button,
+input[type="submit"] {
+  background-color: var(--primary-blue);
+  color: var(--white);
+  border: 1px solid var(--dark-navy);
+  border-radius: 4px;
+  padding: 0.65rem 1.25rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.profile-page button {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.9rem;
+}
+
+.profile-language-remove button {
+  padding: 0.3rem 0.65rem;
+  font-size: 0.85rem;
+}
+
+.buttons button:hover,
+.button:hover,
+button:hover,
+input[type="submit"]:hover {
+  background-color: var(--dark-navy);
+}
+
+.search-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.search-container main {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.search-container .sidebar {
+  padding: 1.25rem;
+}
+
+.search-container #search-bar,
+.search-container select,
+#message {
+  border: 1px solid var(--cool-gray);
+  border-radius: 4px;
+  color: var(--dark-navy);
+  background-color: var(--white);
+}
+
+#chat-box,
+#chat-form,
+#send-error {
+  max-width: 960px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+#chat-box {
+  border-radius: 6px;
+}
+
+#chat-form {
+  padding: 0.75rem;
+  background-color: var(--white);
+  border: 1px solid var(--cool-gray);
+  border-radius: 6px;
+}
+
+@media (max-width: 650px) {
+  body > h1,
+  body > h2,
+  body > h3,
+  body > p,
+  body > .w3-padding,
+  body > main:not(.form-page):not(.profile-page),
+  .search-container,
+  .buttons {
+    margin-right: 0.75rem;
+    margin-left: 0.75rem;
+  }
+
+  .profile-page {
+    grid-template-columns: 1fr;
+    margin: 1rem 0.75rem;
+    padding: 1.25rem;
+  }
+}

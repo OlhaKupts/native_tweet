@@ -1,5 +1,6 @@
 <?php
 $pageName = "Anand Bum-Erdene's Webpage";
+require_once __DIR__ . "/../../includes/config.php";
 require_once __DIR__ . "/../includes/functions.php";
 $url = url();
 $url = str_replace("/studentpages"," ", $url);

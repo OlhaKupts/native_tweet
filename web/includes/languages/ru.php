@@ -7,6 +7,8 @@ return [
     "world_map" => "Карта мира",
     "about" => "О нас",
     "search" => "Поиск",
+    "chats" => "Чаты",
+    "send_message" => "Отправить сообщение",
     "login" => "Войти",
     "profile" => "Профиль",
     "register" => "Регистрация",
@@ -69,5 +71,8 @@ return [
     "languages" => "Языки",
     "population" => "Население",
 
+    "your_chats" => "Ваши чаты",
+    "no_chats" => "У вас пока нет чатов.",
+    "send" => "Отправить",
 ];
 ?>

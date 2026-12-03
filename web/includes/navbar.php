@@ -1,6 +1,7 @@
 <?PHP
   //Adjust the Login link depending on login status
-  if(!isset($_SESSION["LoginStatus"]) || $_SESSION["LoginStatus"]!="YES"){
+  $isLoggedIn = isset($_SESSION["LoginStatus"]) && $_SESSION["LoginStatus"] === "YES";
+  if(!$isLoggedIn){
     $linkName = "login";
   }else{
     $linkName = "profile";
@@ -11,14 +12,17 @@
   ?>
        
     <div class="w3-top">
-        <div class="w3-bar w3-white w3-padding w3-card" style="letter-spacing:4px;">
+        <div class="w3-bar w3-white w3-padding w3-card">
           <a href="<?PHP echo $url; ?>/index.php" class="w3-bar-item w3-button"><img src='<?PHP echo $url; ?>/images/NTlogo.png' height='50px' alt='Native Tweet'></a>
           <!-- Right-sided navbar links. Hide them on small screens -->
           <div class="w3-right">
             <a href="<?PHP echo $url; ?>/index.php" class="w3-bar-item w3-button"><?php echo t('home'); ?></a>
             <a href="<?PHP echo $url; ?>/map.php" class="w3-bar-item w3-button"><?php echo t('world_map'); ?></a>
             <a href="<?PHP echo $url; ?>/about.php" class="w3-bar-item w3-button"><?php echo t('about'); ?></a>
-            <a href="<?PHP echo $url; ?>/search.php" class="w3-bar-item w3-button"><?php echo t('search'); ?></a>
+            <?php if ($isLoggedIn): ?>
+              <a href="<?PHP echo $url; ?>/search.php" class="w3-bar-item w3-button"><?php echo t('search'); ?></a>
+              <a href="<?PHP echo $url; ?>/chats.php" class="w3-bar-item w3-button"><?php echo t('chats'); ?></a>
+            <?php endif; ?>
             <a href="<?PHP echo $url; ?>/login.php?page=<?PHP echo $linkName; ?>" class="w3-bar-item w3-button"><?PHP echo t($linkName); ?></a>
 
             <form method="get" 
@@ -33,8 +37,7 @@
 
                   <select name = "lang" 
                           aria-label="Select Language"
-                          onchange="this.form.submit()"
-                          style = "padding: 8px; margin-top:10px;">
+                          onchange="this.form.submit()">
 
                     <option value="en" <?php echo $current_lang === 'en' ? 'selected' : ''; ?>>English</option>
                     <option value="ru" <?php echo $current_lang === 'ru' ? 'selected' : ''; ?>>Русский</option>

@@ -7,6 +7,8 @@ return [
     "world_map" => "World Map",
     "about" => "About",
     "search" => "Search",
+    "chats" => "Chats",
+    "send_message" => "Send Message",
     "login" => "Login",
     "profile" => "Profile",
     "register" => "Register",
@@ -68,5 +70,9 @@ return [
     "currency_code" => "Currency Code",
     "languages" => "Languages",
     "population" => "Population",
+
+    "your_chats" => "Your Chats",
+    "no_chats" => "You have no chats yet.",
+    "send" => "Send",
 ];
 ?>

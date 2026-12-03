@@ -1,59 +1,18 @@
-<style>
-    .register-page {
-        background-color: #6aaee2;
-        padding: 30px;
-        border-radius: 12px;
-        min-height: 80vh;
-    }
-
-    .register-page h1 {
-        color: #fdfdfd;
-        font-weight: bold;
-    }
-
-    .register-page form {
-        background-color: #ffffff;
-        padding: 25px;
-        border-radius: 10px;
-        max-width: 500px;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    }
-
-    .register-page input,
-    .register-page select {
-        padding: 10px;
-        border: 1px solid #4a87b6;
-        border-radius: 5px;
-        margin-top: 5px;
-        max-width: 100%;
-    }
-
-    .register-page input[type="submit"] {
-        background-color: #6bb6e8;
-        color: white;
-        border: none;
-        cursor: pointer;
-        padding: 10px 22px;
-        border-radius: 5px;
-    }
-
-    .register-page input[type="submit"]:hover {
-        background-color: #428fc5;
-    }
-</style>
-
 <div class="register-page">
-<H1>Register</H1>
-<p>Meet new people. Share your culture. Different backgrounds, one world.</p>
-    <BR>
-<div class='w3-section'>
+    <h1>Register</h1>
+    <p class="tagline">Meet new people. Share your culture. Different backgrounds, one world.</p>
     <form action="processes/register.php" method="POST">
-        First Name: <input type='text' name='first'><BR><BR>
-        Last Name: <input type='text' name='last'><BR><BR>
-        Email: <input type='text' name='email'><BR><BR>
-        
-        Country of Origin:
-        <select name='country_origin'>
+        <label>First Name
+            <input type="text" name="first">
+        </label>
+        <label>Last Name
+            <input type="text" name="last">
+        </label>
+        <label>Email
+            <input type="email" name="email" placeholder="you@etown.edu">
+        </label>
+        <label>Country of Origin
+            <select name="country_origin">
             <option value="" selected disabled>Choose Country</option>
             <?php
                 //Need a dynamic drop down list of countries
@@ -68,10 +27,10 @@
                     echo "</option>";
                 }
             ?>
-        </select><br>
-
-        Spoken Language:
-        <select name='language_origin'>
+            </select>
+        </label>
+        <label>Spoken Language
+            <select name="language_origin">
             <option value="" selected disabled>Choose Language</option>
             <?php
                 // Language API
@@ -85,9 +44,10 @@
                     echo "</option>";
                 }
             ?>
-        </select><br>
-
-        Password: <input type='password' name='pass'><BR><BR>
-        <input type='submit' value='Register'><BR>
+            </select>
+        </label>
+        <label>Password
+            <input type="password" name="pass">
+        </label>
+        <input type="submit" value="Register">
     </form>
-</div>

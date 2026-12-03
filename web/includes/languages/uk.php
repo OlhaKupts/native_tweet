@@ -8,6 +8,8 @@ return [
     "world_map" => "Карта світу",
     "about" => "Про нас",
     "search" => "Пошук",
+    "chats" => "Чати",
+    "send_message" => "Надіслати повідомлення",
     "login" => "Увійти",
     "profile" => "Профіль",
     "register" => "Реєстрація",
@@ -69,5 +71,9 @@ return [
     "currency_code" => "Код валюти",
     "languages" => "Мови",
     "population" => "Населення",
+
+    "your_chats" => "Ваші чати",
+    "no_chats" => "У вас поки немає чатів.",
+    "send" => "Відправити",
 ];
 ?>

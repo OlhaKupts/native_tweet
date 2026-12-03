@@ -1,9 +1,15 @@
 <?php
 require_once dirname(__DIR__, 1) . "/includes/config.php";
+require_once __DIR__ . "/includes/language_switch.php";
+
+if (!isset($_SESSION['user'])) {
+    header("Location: login.php?page=login");
+    exit;
+}
+
 require_once dirname(__DIR__, 1) . "/includes/WFDatabase.php";
 
 require_once __DIR__ . "/includes/functions.php";
-require_once __DIR__ . "/includes/language_switch.php";
 
 if (isset($_GET['ajax'])) {
 
@@ -240,6 +246,15 @@ include "includes/navbar.php";
                     }
                     ?>
                 </p>
+
+                <?php if ((int)$selectedUser['userid'] !== (int)($_SESSION['user']['userid'] ?? 0)): ?>
+                    <a
+                        class="button profile-message-link"
+                        href="chat.php?recipient_id=<?php echo (int)$selectedUser['userid']; ?>"
+                    >
+                        <?php echo t('send_message'); ?>
+                    </a>
+                <?php endif; ?>
 
             </div>
 

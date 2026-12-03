@@ -8,6 +8,8 @@ return [
     "world_map" => "Mapa mundial",
     "about" => "Acerca de",
     "search" => "Buscar",
+    "chats" => "Chats",
+    "send_message" => "Enviar mensaje",
     "login" => "Iniciar sesión",
     "profile" => "Perfil",
     "register" => "Registrarse",
@@ -69,5 +71,9 @@ return [
     "currency_code" => "Código de moneda",
     "languages" => "Idiomas",
     "population" => "Población",
+
+    "your_chats" => "Tus chats",
+    "no_chats" => "Aún no tienes chats.",
+    "send" => "Enviar",
 ];
 ?>
