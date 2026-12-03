@@ -306,16 +306,20 @@ include "includes/navbar.php";
         </select>
         <br><br>
 
+        <button type="button" id="clear-filters" 
+                class="w3-button w3-light-grey w3-border"
+                onclick="window.location.href='search.php'">
+            Clear
+        </button>
+
     </aside>
     </div>
     
 
 <BR><BR><BR><BR>
 
+<script src="search.js"></script>
 <?php
-
-
-
 include "includes/footer.php";
 
 ?>

@@ -47,3 +47,9 @@
         grid-row: 1;
     }
 }
+
+#clear-filters {
+    width: 100%;
+    border-radius: 5px;
+    cursor: pointer;
+}
