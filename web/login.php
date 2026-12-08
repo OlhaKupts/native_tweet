@@ -117,7 +117,7 @@ if($page=="login" || $page=="forgot-password"){
             echo "
                 </select>
                 <select name='proficiency_level'>
-                    <option value='' disabled selected>Choose Proficiency Level</option>
+                    <option value='' disabled selected>".t('select_proficiency')."</option>
                     <option value='1'>1 - Beginner</option>
                     <option value='2'>2 - Elementary</option>
                     <option value='3'>3 - Intermediate</option>
